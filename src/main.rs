@@ -925,7 +925,12 @@ fn decompress_chunk(
             }
             let folded_len = u32::from_le_bytes([payload[0], payload[1], payload[2], payload[3]]) as usize;
             let folded = entropy_decode_bytes(&payload[4..], folded_len, model, matcher);
-            text_fold_decode(&folded, orig_len)?
+            text_fold_decode(&folded, orig_len).map_err(|e| {
+                io::Error::new(
+                    io::ErrorKind::InvalidData,
+                    format!("corrupted archive (CRC32 integrity failed before checksum): {}", e),
+                )
+            })?
         }
         FLAG_DELTA => {
             let delta = entropy_decode_bytes(payload, orig_len, model, matcher);
