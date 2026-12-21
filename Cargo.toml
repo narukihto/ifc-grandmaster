@@ -1,0 +1,20 @@
+[package]
+name = "ifc-grandmaster"
+version = "1.0.0"
+edition = "2021"
+description = "Universal Multi-Threaded Bounded-Memory Compression & Directory Archiving Engine (zero-dependency Rust)"
+license = "MIT"
+readme = "README.md"
+
+[[bin]]
+name = "ifc"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
